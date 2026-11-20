@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Café com Bolo · Confeitaria</title>
-<meta name="description" content="Café com Bolo: confeitaria com bolos caseiros, fatias, tortas, doces e café fresquinho. Encomendas para aniversários e festas.">
+<meta name="description" content="Café com Bolo, em Balneário Piçarras (SC): confeitaria com bolos caseiros, fatias, tortas, doces e café fresquinho. Encomendas para aniversários e festas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
@@ -136,7 +136,13 @@
   .info dl{display:grid;gap:16px}
   .info dt{font-weight:700;color:var(--morango);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
   .info dd{color:var(--cinza-escuro)}
-  .info .btn{margin-top:26px}
+  .info dd a{color:var(--cafe);font-weight:700}
+  .info dd a:hover{color:var(--morango)}
+  .info .botoes{justify-content:flex-start}
+  .btn-escuro{border-color:var(--cafe);color:var(--cafe)}
+  .btn-escuro:hover{background:var(--cafe);color:var(--creme)}
+  .encomendas .btn-vermelho{margin-top:34px}
+  .rodape a.link{color:#ffb3b6;font-weight:700}
   .mapa{border-radius:14px;overflow:hidden;border:1px solid var(--borda);min-height:380px;background:var(--cinza-claro)}
   .mapa iframe{width:100%;height:100%;min-height:380px;border:0;display:block}
 
@@ -206,6 +212,7 @@
       <li><a href="#cardapio">Cardápio</a></li>
       <li><a href="#encomendas">Encomendas</a></li>
       <li><a href="#onde">Onde estamos</a></li>
+      <li><a href="https://wa.me/554732244474" target="_blank" rel="noopener" style="color:var(--morango)">WhatsApp</a></li>
     </ul>
   </div>
 </header>
@@ -417,12 +424,15 @@
         <p>Aniversário, chá de bebê, casamento ou só vontade de comemorar. A gente faz o bolo e os docinhos da sua festa.</p>
       </div>
       <div class="passos">
-        <div class="passo"><h3>Conte a ocasião</h3><p>Passe na loja ou fale com a gente. Diga a data, quantas pessoas e o que você imagina.</p></div>
+        <div class="passo"><h3>Conte a ocasião</h3><p>Passe na loja ou chame no WhatsApp. Diga a data, quantas pessoas e o que você imagina.</p></div>
         <div class="passo"><h3>Escolha o sabor</h3><p>Massa, recheio e cobertura do seu jeito. Ajudamos a montar a combinação certa.</p></div>
         <div class="passo"><h3>Retire fresquinho</h3><p>O bolo fica pronto no dia combinado, feito para chegar perfeito à sua mesa.</p></div>
       </div>
       <div class="ocasioes">
         <span>Aniversários</span><span>Chá de bebê</span><span>Casamentos</span><span>Batizados</span><span>Festas na empresa</span><span>Mesa de doces</span>
+      </div>
+      <div style="text-align:center">
+        <a class="btn btn-vermelho" href="https://wa.me/554732244474?text=Ol%C3%A1!%20Quero%20encomendar%20um%20bolo." target="_blank" rel="noopener">Encomendar pelo WhatsApp</a>
       </div>
     </div>
   </section>
@@ -439,11 +449,15 @@
         <div class="info">
           <h3>Café com Bolo</h3>
           <dl>
-            <div><dt>Endereço</dt><dd>Veja a localização exata no mapa ao lado.</dd></div>
+            <div><dt>Endereço</dt><dd>Av. Nereu Ramos, 1913 - Centro<br>Balneário Piçarras - SC, 88380-000</dd></div>
+            <div><dt>WhatsApp</dt><dd><a href="https://wa.me/554732244474" target="_blank" rel="noopener">(47) 3224-4474</a></dd></div>
+            <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/cafecombolopicarras/" target="_blank" rel="noopener">@cafecombolopicarras</a></dd></div>
             <div><dt>Horário</dt><dd>Consulte o horário de hoje no Google Maps.</dd></div>
-            <div><dt>Na loja</dt><dd>Para comer aqui ou levar para casa. Encomendas direto no balcão.</dd></div>
           </dl>
-          <a class="btn btn-vermelho" href="https://www.google.com/maps/place/Caf%C3%A9+com+Bolo/@-26.7460258,-48.6799209,19z/data=!4m6!3m5!1s0x94d8d55c10bcc055:0xfeed4e421e9e0456!8m2!3d-26.7460108!4d-48.6795689!16s%2Fg%2F11s4s23q6r" target="_blank" rel="noopener">Como chegar</a>
+          <div class="botoes" style="margin-top:26px">
+            <a class="btn btn-vermelho" href="https://wa.me/554732244474" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+            <a class="btn btn-escuro" href="https://www.google.com/maps/place/Caf%C3%A9+com+Bolo/@-26.7460258,-48.6799209,19z/data=!4m6!3m5!1s0x94d8d55c10bcc055:0xfeed4e421e9e0456!8m2!3d-26.7460108!4d-48.6795689!16s%2Fg%2F11s4s23q6r" target="_blank" rel="noopener">Como chegar</a>
+          </div>
         </div>
         <div class="mapa">
           <iframe title="Mapa da Café com Bolo" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=-26.7460108,-48.6795689&z=17&output=embed"></iframe>
@@ -461,6 +475,8 @@
       <div><span>Café com Bolo</span><small>Confeitaria</small></div>
     </a>
     <p>Bolos, tortas, doces e café. Feito com carinho, todo dia.</p>
+    <p>Av. Nereu Ramos, 1913 - Centro, Balneário Piçarras - SC</p>
+    <p><a class="link" href="https://wa.me/554732244474" target="_blank" rel="noopener">WhatsApp (47) 3224-4474</a> · <a class="link" href="https://www.instagram.com/cafecombolopicarras/" target="_blank" rel="noopener">@cafecombolopicarras</a></p>
   </div>
 </footer>
 
