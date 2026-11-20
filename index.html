@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Café com Bolo · Confeitaria</title>
+<meta name="description" content="Café com Bolo: confeitaria com bolos caseiros, fatias, tortas, doces e café fresquinho. Encomendas para aniversários e festas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cafe:#3b2418;        /* marrom café */
+    --cafe-2:#5a3726;
+    --madeira:#9a6a43;     /* madeira */
+    --madeira-claro:#c89a6b;
+    --creme:#fbf7f1;       /* branco quente */
+    --branco:#ffffff;
+    --cinza:#6d6a68;       /* cinza de contraste */
+    --cinza-claro:#e9e6e2;
+    --cinza-escuro:#3a3836;
+    --morango:#c8202f;     /* vermelho das escritas */
+    --morango-escuro:#9e1622;
+    --folha:#4f8a3c;
+    --borda:#e4dbd0;
+    --largura:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:auto}
+  body{font-family:"Nunito",system-ui,sans-serif;color:var(--cinza-escuro);background:var(--creme);line-height:1.6;font-size:17px}
+  img,svg{display:block;max-width:100%}
+  a{color:inherit}
+  .wrap{max-width:var(--largura);margin:0 auto;padding:0 20px}
+  .script{font-family:"Dancing Script",cursive;color:var(--morango);font-weight:700}
+  h1,h2,h3{font-family:"Lora",Georgia,serif;color:var(--cafe);line-height:1.2}
+
+  /* madeira: veios feitos só com CSS */
+  .madeira{
+    background-color:var(--madeira);
+    background-image:
+      repeating-linear-gradient(90deg, rgba(0,0,0,.06) 0 2px, transparent 2px 38px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 1px, transparent 1px 17px),
+      linear-gradient(180deg, #a87449, #8d5f3b);
+  }
+
+  /* ---------- topo ---------- */
+  .topo{background:var(--branco);border-bottom:1px solid var(--borda);position:sticky;top:0;z-index:10}
+  .topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:70px;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .logo span{font-family:"Dancing Script",cursive;font-size:32px;color:var(--morango);font-weight:700;line-height:1}
+  .logo small{display:block;font-family:"Nunito",sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--cinza);font-weight:700}
+  .menu{display:flex;gap:22px;list-style:none;flex-wrap:wrap}
+  .menu a{text-decoration:none;font-weight:700;color:var(--cafe);font-size:15px}
+  .menu a:hover{color:var(--morango)}
+
+  /* ---------- capa ---------- */
+  .capa{background:var(--cafe);color:var(--creme);overflow:hidden}
+  .capa .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:72px;padding-bottom:72px}
+  .capa .script{font-size:30px;color:#ff8a8f}
+  .capa h1{color:var(--creme);font-size:clamp(38px,5.5vw,60px);margin:6px 0 18px}
+  .capa h1 em{font-style:italic;color:var(--madeira-claro)}
+  .capa p{font-size:19px;color:#e6d9cc;max-width:520px}
+  .botoes{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+  .btn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px;border:2px solid transparent}
+  .btn-vermelho{background:var(--morango);color:var(--branco)}
+  .btn-vermelho:hover{background:var(--morango-escuro)}
+  .btn-contorno{border-color:var(--creme);color:var(--creme)}
+  .btn-contorno:hover{background:var(--creme);color:var(--cafe)}
+  .capa-arte{background:var(--creme);border-radius:50%;aspect-ratio:1;display:grid;place-items:center;border:10px solid var(--madeira);max-width:440px;width:100%;justify-self:center}
+  .capa-arte svg{width:82%}
+
+  /* faixa de madeira com destaques */
+  .faixa{color:var(--branco)}
+  .faixa ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:22px 0}
+  .faixa li{text-align:center;font-weight:700;font-size:15px;letter-spacing:.04em;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+  .faixa li b{display:block;font-family:"Dancing Script",cursive;font-size:26px;letter-spacing:0;color:var(--creme)}
+
+  /* ---------- seções ---------- */
+  section{padding:88px 0}
+  .titulo{text-align:center;max-width:640px;margin:0 auto 48px}
+  .titulo .script{font-size:30px}
+  .titulo h2{font-size:clamp(30px,4vw,42px);margin:2px 0 12px}
+  .titulo p{color:var(--cinza)}
+
+  /* sobre */
+  .sobre{background:var(--branco)}
+  .sobre-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .sobre-grid .texto .script{font-size:30px}
+  .sobre-grid h2{font-size:clamp(30px,4vw,40px);margin:2px 0 18px}
+  .sobre-grid p{margin-bottom:14px;color:var(--cinza-escuro)}
+  .quadro{border:12px solid var(--madeira);border-radius:6px;background:var(--cinza-claro);padding:34px;box-shadow:0 18px 40px -24px rgba(59,36,24,.5)}
+  .quadro svg{width:100%}
+  .selos{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+  .selo{background:var(--creme);border:1px solid var(--borda);border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;color:var(--cafe)}
+  .selo::before{content:"● ";color:var(--morango)}
+
+  /* cardápio */
+  .cardapio{background:var(--creme)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .card{background:var(--branco);border:1px solid var(--borda);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .card-topo{height:150px;display:grid;place-items:center;border-bottom:1px solid var(--borda)}
+  .card-topo svg{height:110px;width:auto}
+  .card:nth-child(odd) .card-topo{background:#f4ece3}
+  .card:nth-child(even) .card-topo{background:var(--cinza-claro)}
+  .card-corpo{padding:22px 24px 26px}
+  .card h3{font-size:22px;margin-bottom:8px}
+  .card p{color:var(--cinza);font-size:16px}
+  .card ul{list-style:none;margin-top:14px;border-top:1px dashed var(--borda);padding-top:12px}
+  .card li{font-size:15px;padding:3px 0;color:var(--cinza-escuro)}
+  .card li::before{content:"♥ ";color:var(--morango);font-size:12px}
+  .aviso-cardapio{text-align:center;margin-top:34px;color:var(--cinza);font-size:15px}
+
+  /* encomendas */
+  .encomendas{background:var(--cinza-escuro);color:#eceae7}
+  .encomendas .titulo h2{color:var(--branco)}
+  .encomendas .titulo p{color:#c9c5c1}
+  .encomendas .titulo .script{color:#ff8a8f}
+  .passos{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:passo}
+  .passo{background:#454240;border-radius:14px;padding:30px 26px;border-top:5px solid var(--morango)}
+  .passo::before{counter-increment:passo;content:counter(passo);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--creme);color:var(--morango);font-family:"Lora",serif;font-weight:700;font-size:20px;margin-bottom:16px}
+  .passo h3{color:var(--branco);font-size:21px;margin-bottom:8px}
+  .passo p{color:#cfcbc7;font-size:16px}
+  .ocasioes{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:40px}
+  .ocasioes span{border:1px solid #6b6764;border-radius:999px;padding:8px 18px;font-size:15px;color:#eceae7}
+
+  /* frase */
+  .frase{padding:64px 0;text-align:center;color:var(--branco)}
+  .frase p{font-family:"Dancing Script",cursive;font-size:clamp(32px,5vw,50px);line-height:1.2;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+  .frase small{display:block;margin-top:10px;font-size:15px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--creme)}
+
+  /* onde */
+  .onde{background:var(--branco)}
+  .onde-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:stretch}
+  .info{background:var(--creme);border:1px solid var(--borda);border-radius:14px;padding:34px}
+  .info h3{font-size:24px;margin-bottom:18px}
+  .info dl{display:grid;gap:16px}
+  .info dt{font-weight:700;color:var(--morango);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+  .info dd{color:var(--cinza-escuro)}
+  .info .btn{margin-top:26px}
+  .mapa{border-radius:14px;overflow:hidden;border:1px solid var(--borda);min-height:380px;background:var(--cinza-claro)}
+  .mapa iframe{width:100%;height:100%;min-height:380px;border:0;display:block}
+
+  /* rodapé */
+  .rodape{background:var(--cafe);color:#d8c9bb;padding:44px 0;text-align:center}
+  .rodape .logo{justify-content:center;margin-bottom:10px}
+  .rodape .logo span{color:#ff8a8f}
+  .rodape .logo small{color:#bfae9e}
+  .rodape p{font-size:14px}
+
+  /* ---------- celular ---------- */
+  @media (max-width:900px){
+    .capa .wrap,.sobre-grid,.onde-grid{grid-template-columns:1fr}
+    .capa .wrap{padding-top:48px;padding-bottom:56px;text-align:center}
+    .capa p{margin:0 auto}
+    .botoes{justify-content:center}
+    .capa-arte{max-width:300px;order:-1}
+    .cards,.passos{grid-template-columns:1fr 1fr}
+    .faixa ul{grid-template-columns:1fr 1fr;row-gap:18px}
+  }
+  @media (max-width:620px){
+    body{font-size:16px}
+    .wrap{padding:0 16px}
+    section{padding:64px 0}
+    .menu{display:none}
+    .cards,.passos{grid-template-columns:1fr}
+    .quadro{padding:20px;border-width:9px}
+    .info{padding:26px}
+  }
+</style>
+</head>
+<body>
+
+<!-- desenhos reutilizados -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="morango" viewBox="0 0 40 46">
+      <path d="M20 44C9 40 3 29 4 20c1-6 7-9 16-9s15 3 16 9c1 9-5 20-16 24z" fill="#c8202f"/>
+      <path d="M20 44C9 40 3 29 4 20c1-3 3-5 6-6-2 9 1 21 10 30z" fill="#9e1622" opacity=".55"/>
+      <g fill="#ffe3a3">
+        <ellipse cx="13" cy="21" rx="1.1" ry="1.6"/><ellipse cx="20" cy="19" rx="1.1" ry="1.6"/><ellipse cx="27" cy="21" rx="1.1" ry="1.6"/>
+        <ellipse cx="16" cy="28" rx="1.1" ry="1.6"/><ellipse cx="24" cy="28" rx="1.1" ry="1.6"/><ellipse cx="20" cy="35" rx="1.1" ry="1.6"/>
+        <ellipse cx="11" cy="28" rx="1" ry="1.4"/><ellipse cx="29" cy="28" rx="1" ry="1.4"/>
+      </g>
+      <path d="M20 13c-3-4-9-5-12-3 3 1 5 3 6 5-3 0-6 1-7 3 4 0 8-1 13-3 5 2 9 3 13 3-1-2-4-3-7-3 1-2 3-4 6-5-3-2-9-1-12 3z" fill="#4f8a3c"/>
+      <path d="M20 13V3" stroke="#3d6e2e" stroke-width="2.4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="xicara" viewBox="0 0 120 100">
+      <ellipse cx="56" cy="90" rx="50" ry="8" fill="#e9e6e2"/>
+      <path d="M14 40h84v14c0 20-18 34-42 34S14 74 14 54z" fill="#ffffff" stroke="#3b2418" stroke-width="4"/>
+      <ellipse cx="56" cy="40" rx="42" ry="8" fill="#5a3726" stroke="#3b2418" stroke-width="4"/>
+      <path d="M98 50c14 0 16 20 0 22" fill="none" stroke="#3b2418" stroke-width="5" stroke-linecap="round"/>
+      <path d="M42 26c-6-7 6-10 0-18M58 26c-6-7 6-10 0-18M74 26c-6-7 6-10 0-18" fill="none" stroke="#9a6a43" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M40 62c4 5 10 7 16 7" fill="none" stroke="#c8202f" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="topo">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="Café com Bolo, início">
+      <svg width="40" height="34" viewBox="0 0 120 100" aria-hidden="true"><use href="#xicara"/></svg>
+      <div><span>Café com Bolo</span><small>Confeitaria</small></div>
+    </a>
+    <ul class="menu">
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#cardapio">Cardápio</a></li>
+      <li><a href="#encomendas">Encomendas</a></li>
+      <li><a href="#onde">Onde estamos</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- CAPA -->
+  <section class="capa" style="padding:0">
+    <div class="wrap">
+      <div>
+        <div class="script">Feito com carinho, todo dia</div>
+        <h1>O bolo de casa,<br>com um <em>cafezinho</em> passado na hora.</h1>
+        <p>Bolos caseiros, fatias, tortas e docinhos de confeitaria. Sente, peça um café e fique à vontade, ou leve para casa.</p>
+        <div class="botoes">
+          <a class="btn btn-vermelho" href="#cardapio">Ver o cardápio</a>
+          <a class="btn btn-contorno" href="#encomendas">Fazer encomenda</a>
+        </div>
+      </div>
+
+      <div class="capa-arte" aria-hidden="true">
+        <!-- bolo de morango ilustrado -->
+        <svg viewBox="0 0 300 300">
+          <ellipse cx="150" cy="250" rx="125" ry="20" fill="#e9e6e2"/>
+          <ellipse cx="150" cy="240" rx="118" ry="16" fill="#cfcac4"/>
+          <rect x="40" y="235" width="220" height="8" fill="#cfcac4"/>
+          <ellipse cx="150" cy="235" rx="110" ry="14" fill="#ffffff" stroke="#d8d2cb" stroke-width="2"/>
+          <!-- massa -->
+          <path d="M60 140h180v88c0 10-40 16-90 16s-90-6-90-16z" fill="#7a4a30"/>
+          <rect x="60" y="170" width="180" height="12" fill="#fbf7f1"/>
+          <rect x="60" y="174" width="180" height="4" fill="#e6a0a6"/>
+          <rect x="60" y="205" width="180" height="11" fill="#fbf7f1"/>
+          <rect x="60" y="209" width="180" height="3" fill="#e6a0a6"/>
+          <!-- cobertura -->
+          <ellipse cx="150" cy="140" rx="90" ry="18" fill="#fbf7f1"/>
+          <path d="M60 140c0 8 6 14 10 22 3-8 8-10 12-4 3-10 10-12 14-2 4-10 12-10 16 0 4-9 12-9 16 2 4-10 12-10 16-2 4-9 12-9 16 2 4-8 10-9 14 0 4-8 10-6 12 4 4-8 8-14 8-22z" fill="#fbf7f1"/>
+          <!-- morangos -->
+          <use href="#morango" x="78" y="96" width="40" height="46"/>
+          <use href="#morango" x="130" y="86" width="44" height="50"/>
+          <use href="#morango" x="184" y="96" width="40" height="46"/>
+          <!-- placa -->
+          <rect x="112" y="186" width="76" height="22" rx="11" fill="#c8202f"/>
+          <text x="150" y="202" text-anchor="middle" font-family="Dancing Script, cursive" font-weight="700" font-size="15" fill="#ffffff">com amor</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAIXA DE MADEIRA -->
+  <div class="faixa madeira">
+    <div class="wrap">
+      <ul>
+        <li><b>Bolos</b>caseiros</li>
+        <li><b>Fatias</b>todo dia</li>
+        <li><b>Café</b>fresquinho</li>
+        <li><b>Encomendas</b>para festas</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SOBRE -->
+  <section class="sobre" id="sobre">
+    <div class="wrap sobre-grid">
+      <div class="texto">
+        <div class="script">Nossa confeitaria</div>
+        <h2>Um cantinho para adoçar o dia</h2>
+        <p>Na Café com Bolo, tudo começa na cozinha: massa batida com calma, recheio caprichado e cobertura feita na hora. É bolo com gosto de bolo de vó, do jeito que a gente gosta.</p>
+        <p>Venha para um café da tarde, um lanche rápido ou para buscar aquela fatia que você já sabe qual é. E se a ocasião for especial, a gente prepara o bolo da sua festa.</p>
+        <div class="selos">
+          <span class="selo">Receitas caseiras</span>
+          <span class="selo">Feito no dia</span>
+          <span class="selo">Para comer aqui ou levar</span>
+        </div>
+      </div>
+
+      <div class="quadro" aria-hidden="true">
+        <!-- vitrine ilustrada -->
+        <svg viewBox="0 0 400 300">
+          <rect x="0" y="0" width="400" height="300" rx="6" fill="#ffffff"/>
+          <text x="200" y="52" text-anchor="middle" font-family="Dancing Script, cursive" font-weight="700" font-size="34" fill="#c8202f">Vitrine do dia</text>
+          <line x1="40" y1="70" x2="360" y2="70" stroke="#e9e6e2" stroke-width="2"/>
+          <!-- prateleira -->
+          <rect x="30" y="200" width="340" height="12" rx="3" fill="#9a6a43"/>
+          <rect x="30" y="212" width="340" height="6" fill="#7d532f"/>
+          <!-- bolo chocolate -->
+          <ellipse cx="95" cy="196" rx="52" ry="7" fill="#e9e6e2"/>
+          <path d="M55 135h80v55c0 5-18 8-40 8s-40-3-40-8z" fill="#4a2a1b"/>
+          <ellipse cx="95" cy="135" rx="40" ry="9" fill="#5e3523"/>
+          <path d="M55 135c0 8 5 10 8 16 3-6 6-6 9 0 3-7 7-7 10 0 3-7 7-7 10 0 3-7 7-7 10 0 3-7 7-7 10 0 3-6 7-5 8-1v-15z" fill="#5e3523"/>
+          <circle cx="95" cy="124" r="6" fill="#c8202f"/>
+          <!-- torta -->
+          <ellipse cx="200" cy="196" rx="50" ry="7" fill="#e9e6e2"/>
+          <path d="M156 160h88l-6 32c-10 5-66 5-76 0z" fill="#c89a6b"/>
+          <ellipse cx="200" cy="160" rx="44" ry="10" fill="#f1c9cd"/>
+          <use href="#morango" x="170" y="132" width="22" height="26"/>
+          <use href="#morango" x="190" y="128" width="22" height="26"/>
+          <use href="#morango" x="210" y="132" width="22" height="26"/>
+          <!-- bolo branco -->
+          <ellipse cx="305" cy="196" rx="52" ry="7" fill="#e9e6e2"/>
+          <path d="M265 120h80v70c0 5-18 8-40 8s-40-3-40-8z" fill="#fbf7f1" stroke="#e4dbd0" stroke-width="2"/>
+          <rect x="265" y="152" width="80" height="6" fill="#e6a0a6"/>
+          <ellipse cx="305" cy="120" rx="40" ry="9" fill="#ffffff" stroke="#e4dbd0" stroke-width="2"/>
+          <path d="M290 112l15-10 15 10" fill="none" stroke="#9a6a43" stroke-width="3" stroke-linecap="round"/>
+          <!-- etiquetas -->
+          <g font-family="Nunito, sans-serif" font-weight="700" font-size="13" fill="#6d6a68" text-anchor="middle">
+            <text x="95" y="245">Chocolate</text>
+            <text x="200" y="245">Torta de morango</text>
+            <text x="305" y="245">Ninho</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARDÁPIO -->
+  <section class="cardapio" id="cardapio">
+    <div class="wrap">
+      <div class="titulo">
+        <div class="script">Para todos os gostos</div>
+        <h2>O que tem na vitrine</h2>
+        <p>Uma amostra do que você encontra por aqui. Os sabores mudam conforme o dia, então vale passar para conferir.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <div class="card-topo" aria-hidden="true">
+            <svg viewBox="0 0 120 100"><ellipse cx="60" cy="88" rx="50" ry="7" fill="#e4dbd0"/><path d="M18 46h84v36c0 4-19 7-42 7s-42-3-42-7z" fill="#7a4a30"/><rect x="18" y="62" width="84" height="6" fill="#fbf7f1"/><ellipse cx="60" cy="46" rx="42" ry="9" fill="#fbf7f1"/><use href="#morango" x="48" y="18" width="24" height="28"/></svg>
+          </div>
+          <div class="card-corpo">
+            <h3>Bolos caseiros</h3>
+            <p>Simples e macios, do jeito de antigamente. Perfeitos com café.</p>
+            <ul><li>Cenoura com chocolate</li><li>Fubá cremoso</li><li>Laranja</li><li>Milho</li></ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-topo" aria-hidden="true">
+            <svg viewBox="0 0 120 100"><ellipse cx="60" cy="88" rx="48" ry="7" fill="#cfcac4"/><path d="M20 80L60 30l40 50z" fill="#fbf7f1"/><path d="M20 80h80v-6H20z" fill="#5a3726"/><path d="M28 70h64l-5-7H33zM38 57h44l-5-7H43z" fill="#e6a0a6"/><path d="M60 30l40 50" stroke="#e4dbd0" stroke-width="2"/><use href="#morango" x="49" y="10" width="22" height="25"/></svg>
+          </div>
+          <div class="card-corpo">
+            <h3>Fatias recheadas</h3>
+            <p>Para quem quer um pedacinho de bolo de festa em qualquer dia.</p>
+            <ul><li>Morango com Ninho</li><li>Prestígio</li><li>Dois amores</li><li>Red velvet</li></ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-topo" aria-hidden="true">
+            <svg viewBox="0 0 120 100"><ellipse cx="60" cy="86" rx="50" ry="7" fill="#e4dbd0"/><path d="M14 52h92l-8 30c-12 6-64 6-76 0z" fill="#c89a6b"/><ellipse cx="60" cy="52" rx="46" ry="11" fill="#f1c9cd"/><use href="#morango" x="26" y="26" width="22" height="26"/><use href="#morango" x="49" y="22" width="22" height="26"/><use href="#morango" x="72" y="26" width="22" height="26"/></svg>
+          </div>
+          <div class="card-corpo">
+            <h3>Tortas</h3>
+            <p>Doces e geladas, com massa amanteigada e recheio generoso.</p>
+            <ul><li>Torta de morango</li><li>Limão</li><li>Holandesa</li><li>Banoffee</li></ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-topo" aria-hidden="true">
+            <svg viewBox="0 0 120 100"><g><path d="M14 62h26l-4 22H18z" fill="#c8202f"/><circle cx="27" cy="54" r="12" fill="#4a2a1b"/><circle cx="23" cy="50" r="1.6" fill="#fbf7f1"/><circle cx="30" cy="48" r="1.6" fill="#ffe3a3"/><circle cx="31" cy="56" r="1.6" fill="#fbf7f1"/></g><g><path d="M47 62h26l-4 22H51z" fill="#9a6a43"/><circle cx="60" cy="54" r="12" fill="#fbf7f1" stroke="#e4dbd0" stroke-width="2"/><use href="#morango" x="53" y="38" width="14" height="16"/></g><g><path d="M80 62h26l-4 22H84z" fill="#6d6a68"/><circle cx="93" cy="54" r="12" fill="#f1c9cd"/><circle cx="89" cy="51" r="1.6" fill="#c8202f"/><circle cx="96" cy="50" r="1.6" fill="#fbf7f1"/></g></svg>
+          </div>
+          <div class="card-corpo">
+            <h3>Docinhos</h3>
+            <p>Para adoçar o café ou montar a mesa da festa.</p>
+            <ul><li>Brigadeiro</li><li>Bombom de morango</li><li>Beijinho</li><li>Brownie</li></ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-topo" aria-hidden="true">
+            <svg viewBox="0 0 120 100"><use href="#xicara" x="10" y="4" width="100" height="90"/></svg>
+          </div>
+          <div class="card-corpo">
+            <h3>Cafés</h3>
+            <p>Para acompanhar o bolo, quente ou gelado.</p>
+            <ul><li>Café coado</li><li>Expresso</li><li>Cappuccino</li><li>Café com leite</li></ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-topo" aria-hidden="true">
+            <svg viewBox="0 0 120 100"><ellipse cx="60" cy="88" rx="44" ry="7" fill="#cfcac4"/><path d="M26 30h68l-8 54H34z" fill="#ffffff" stroke="#3b2418" stroke-width="3.5"/><path d="M30 46h60l-5 36H35z" fill="#e6a0a6"/><path d="M58 30l10-20" stroke="#c8202f" stroke-width="5" stroke-linecap="round"/><use href="#morango" x="34" y="18" width="20" height="23"/></svg>
+          </div>
+          <div class="card-corpo">
+            <h3>Bebidas e salgados</h3>
+            <p>Para um lanche completo, sem pressa.</p>
+            <ul><li>Sucos naturais</li><li>Chocolate quente</li><li>Pão de queijo</li><li>Salgados assados</li></ul>
+          </div>
+        </article>
+      </div>
+
+      <p class="aviso-cardapio">Sabores e preços podem variar. Pergunte no balcão o que saiu do forno hoje.</p>
+    </div>
+  </section>
+
+  <!-- FRASE -->
+  <div class="frase madeira">
+    <div class="wrap">
+      <p>Todo café pede um bolo.</p>
+      <small>E todo bolo pede companhia</small>
+    </div>
+  </div>
+
+  <!-- ENCOMENDAS -->
+  <section class="encomendas" id="encomendas">
+    <div class="wrap">
+      <div class="titulo">
+        <div class="script">Para o seu dia especial</div>
+        <h2>Encomende o seu bolo</h2>
+        <p>Aniversário, chá de bebê, casamento ou só vontade de comemorar. A gente faz o bolo e os docinhos da sua festa.</p>
+      </div>
+      <div class="passos">
+        <div class="passo"><h3>Conte a ocasião</h3><p>Passe na loja ou fale com a gente. Diga a data, quantas pessoas e o que você imagina.</p></div>
+        <div class="passo"><h3>Escolha o sabor</h3><p>Massa, recheio e cobertura do seu jeito. Ajudamos a montar a combinação certa.</p></div>
+        <div class="passo"><h3>Retire fresquinho</h3><p>O bolo fica pronto no dia combinado, feito para chegar perfeito à sua mesa.</p></div>
+      </div>
+      <div class="ocasioes">
+        <span>Aniversários</span><span>Chá de bebê</span><span>Casamentos</span><span>Batizados</span><span>Festas na empresa</span><span>Mesa de doces</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ONDE ESTAMOS -->
+  <section class="onde" id="onde">
+    <div class="wrap">
+      <div class="titulo">
+        <div class="script">Venha nos visitar</div>
+        <h2>Onde estamos</h2>
+        <p>Passe para um café. A mesa está posta e o bolo está esperando.</p>
+      </div>
+      <div class="onde-grid">
+        <div class="info">
+          <h3>Café com Bolo</h3>
+          <dl>
+            <div><dt>Endereço</dt><dd>Veja a localização exata no mapa ao lado.</dd></div>
+            <div><dt>Horário</dt><dd>Consulte o horário de hoje no Google Maps.</dd></div>
+            <div><dt>Na loja</dt><dd>Para comer aqui ou levar para casa. Encomendas direto no balcão.</dd></div>
+          </dl>
+          <a class="btn btn-vermelho" href="https://www.google.com/maps/place/Caf%C3%A9+com+Bolo/@-26.7460258,-48.6799209,19z/data=!4m6!3m5!1s0x94d8d55c10bcc055:0xfeed4e421e9e0456!8m2!3d-26.7460108!4d-48.6795689!16s%2Fg%2F11s4s23q6r" target="_blank" rel="noopener">Como chegar</a>
+        </div>
+        <div class="mapa">
+          <iframe title="Mapa da Café com Bolo" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=-26.7460108,-48.6795689&z=17&output=embed"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <a class="logo" href="#inicio">
+      <svg width="40" height="34" viewBox="0 0 120 100" aria-hidden="true"><use href="#xicara"/></svg>
+      <div><span>Café com Bolo</span><small>Confeitaria</small></div>
+    </a>
+    <p>Bolos, tortas, doces e café. Feito com carinho, todo dia.</p>
+  </div>
+</footer>
+
+</body>
+</html>
