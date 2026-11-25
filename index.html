@@ -143,6 +143,17 @@
   .btn-escuro:hover{background:var(--cafe);color:var(--creme)}
   .encomendas .btn-vermelho{margin-top:34px}
   .rodape a.link{color:#ffb3b6;font-weight:700}
+
+  /* WhatsApp: menu e botão flutuante */
+  .menu a.menu-whats{display:inline-flex;align-items:center;gap:6px;color:#1a9e4b}
+  .menu a.menu-whats:hover{color:#128c3e}
+  .menu-whats svg{width:19px;height:19px}
+  .whats-flutuante{position:fixed;right:22px;bottom:22px;z-index:20;width:60px;height:60px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px -6px rgba(0,0,0,.4)}
+  .whats-flutuante svg{width:34px;height:34px;position:relative}
+  .whats-flutuante::before{content:"";position:absolute;inset:0;border-radius:50%;background:#25d366;animation:pulsar 1.8s ease-out infinite}
+  @keyframes pulsar{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.7);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.whats-flutuante::before{animation:none}}
+  @media (max-width:620px){.whats-flutuante{right:16px;bottom:16px;width:56px;height:56px}}
   .mapa{border-radius:14px;overflow:hidden;border:1px solid var(--borda);min-height:380px;background:var(--cinza-claro)}
   .mapa iframe{width:100%;height:100%;min-height:380px;border:0;display:block}
 
@@ -190,6 +201,9 @@
       <path d="M20 13c-3-4-9-5-12-3 3 1 5 3 6 5-3 0-6 1-7 3 4 0 8-1 13-3 5 2 9 3 13 3-1-2-4-3-7-3 1-2 3-4 6-5-3-2-9-1-12 3z" fill="#4f8a3c"/>
       <path d="M20 13V3" stroke="#3d6e2e" stroke-width="2.4" stroke-linecap="round"/>
     </symbol>
+    <symbol id="whats" viewBox="0 0 32 32">
+      <path fill="currentColor" d="M16.04 3C9 3 3.3 8.7 3.3 15.73c0 2.25.59 4.44 1.7 6.37L3.2 28.8l6.88-1.8a12.7 12.7 0 0 0 5.96 1.5h.01c7.03 0 12.75-5.7 12.75-12.74 0-3.4-1.33-6.6-3.74-9A12.66 12.66 0 0 0 16.04 3zm0 23.35h-.01c-1.9 0-3.77-.51-5.4-1.48l-.39-.23-4.08 1.07 1.09-3.98-.25-.41a10.56 10.56 0 0 1-1.62-5.6c0-5.85 4.76-10.6 10.62-10.6 2.84 0 5.5 1.1 7.5 3.11a10.53 10.53 0 0 1 3.1 7.5c0 5.85-4.76 10.62-10.56 10.62zm5.82-7.94c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.72.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.89-1.78-2.21-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66 0 1.57 1.14 3.08 1.3 3.3.16.21 2.25 3.43 5.44 4.81.76.33 1.35.52 1.81.67.76.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.52.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37z"/>
+    </symbol>
     <symbol id="xicara" viewBox="0 0 120 100">
       <ellipse cx="56" cy="90" rx="50" ry="8" fill="#e9e6e2"/>
       <path d="M14 40h84v14c0 20-18 34-42 34S14 74 14 54z" fill="#ffffff" stroke="#3b2418" stroke-width="4"/>
@@ -212,7 +226,7 @@
       <li><a href="#cardapio">Cardápio</a></li>
       <li><a href="#encomendas">Encomendas</a></li>
       <li><a href="#onde">Onde estamos</a></li>
-      <li><a href="https://wa.me/554732244474" target="_blank" rel="noopener" style="color:var(--morango)">WhatsApp</a></li>
+      <li><a class="menu-whats" href="https://wa.me/554732244474" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#whats"/></svg>WhatsApp</a></li>
     </ul>
   </div>
 </header>
@@ -479,6 +493,8 @@
     <p><a class="link" href="https://wa.me/554732244474" target="_blank" rel="noopener">WhatsApp (47) 3224-4474</a> · <a class="link" href="https://www.instagram.com/cafecombolopicarras/" target="_blank" rel="noopener">@cafecombolopicarras</a></p>
   </div>
 </footer>
+
+<a class="whats-flutuante" href="https://wa.me/554732244474" target="_blank" rel="noopener" aria-label="Falar com a Café com Bolo no WhatsApp"><svg aria-hidden="true"><use href="#whats"/></svg></a>
 
 </body>
 </html>
