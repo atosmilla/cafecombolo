@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cardápio · Café com Bolo</title>
+<meta name="description" content="Cardápio da Café com Bolo, em Balneário Piçarras: cafés, bolos, tortas, doces, salgados e bebidas.">
+<meta name="theme-color" content="#3b2418">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Lora:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cafe:#3b2418;--cafe-2:#5a3726;--madeira:#9a6a43;--madeira-claro:#c89a6b;
+    --creme:#fbf7f1;--branco:#fff;--cinza:#6d6a68;--cinza-claro:#eeebe7;--cinza-escuro:#3a3836;
+    --morango:#c8202f;--borda:#e7ded3;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Nunito",system-ui,sans-serif;background:var(--creme);color:var(--cinza-escuro);line-height:1.5;font-size:16px}
+  a{color:inherit}
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px}
+
+  /* topo */
+  .topo{background:var(--cafe);color:var(--creme);text-align:center;padding:30px 16px 26px;
+    background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 2px,transparent 2px 30px)}
+  .topo svg{width:54px;height:46px;margin:0 auto 6px;display:block}
+  .topo h1{font-family:"Dancing Script",cursive;font-size:44px;line-height:1;color:#ff8a8f}
+  .topo .sub{font-size:12px;letter-spacing:.28em;text-transform:uppercase;font-weight:800;color:var(--madeira-claro);margin-top:6px}
+  .topo p{margin-top:12px;font-size:14px;color:#e2d4c6}
+
+  /* abas de categorias */
+  .abas{position:sticky;top:0;z-index:5;background:var(--branco);border-bottom:1px solid var(--borda);box-shadow:0 6px 14px -12px rgba(0,0,0,.4)}
+  .abas ul{list-style:none;display:flex;gap:8px;overflow-x:auto;padding:10px 16px;max-width:720px;margin:0 auto;scrollbar-width:none}
+  .abas ul::-webkit-scrollbar{display:none}
+  .abas a{display:block;white-space:nowrap;text-decoration:none;font-weight:800;font-size:14px;color:var(--cafe);
+    background:var(--creme);border:1px solid var(--borda);border-radius:999px;padding:7px 14px}
+  .abas a:hover,.abas a:focus{background:var(--cafe);color:var(--creme);border-color:var(--cafe)}
+
+  /* categorias */
+  .categoria{padding:28px 0 6px;scroll-margin-top:62px}
+  .cat-titulo{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .cat-titulo .icone{flex:none;width:46px;height:46px;border-radius:50%;background:var(--branco);border:2px solid var(--madeira);display:grid;place-items:center;font-size:22px}
+  .cat-titulo h2{font-family:"Lora",Georgia,serif;font-size:24px;color:var(--cafe);line-height:1.1}
+  .cat-titulo small{display:block;font-family:"Nunito",sans-serif;font-size:13px;font-weight:600;color:var(--cinza)}
+
+  .lista{background:var(--branco);border:1px solid var(--borda);border-radius:14px;overflow:hidden}
+  .item{display:flex;justify-content:space-between;gap:14px;padding:14px 16px;border-bottom:1px dashed var(--borda)}
+  .item:last-child{border-bottom:0}
+  .item h3{font-size:16px;font-weight:800;color:var(--cinza-escuro)}
+  .item p{font-size:14px;color:var(--cinza);margin-top:2px}
+  .preco{flex:none;font-weight:800;color:var(--morango);font-size:16px;white-space:nowrap}
+  .preco small{display:block;text-align:right;font-size:11px;font-weight:700;color:var(--cinza)}
+  .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border-radius:6px;padding:2px 7px;margin-left:6px;vertical-align:2px}
+  .tag.fav{background:#fde3e5;color:var(--morango)}
+  .tag.novo{background:#e6efe1;color:#3d6e2e}
+
+  /* tamanhos */
+  .tamanhos{display:flex;gap:10px;flex:none}
+  .tamanhos span{text-align:center;font-weight:800;color:var(--morango);font-size:15px}
+  .tamanhos small{display:block;font-size:11px;color:var(--cinza);font-weight:700}
+
+  /* destaque de encomendas */
+  .encomenda{margin:30px 0 8px;background:var(--cinza-escuro);color:#eceae7;border-radius:16px;padding:22px 20px;border-top:5px solid var(--morango)}
+  .encomenda h2{font-family:"Lora",serif;color:var(--branco);font-size:22px}
+  .encomenda p{font-size:14px;color:#cfcbc7;margin:6px 0 14px}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:11px 18px;font-size:15px}
+  .btn svg{width:20px;height:20px}
+
+  .aviso{font-size:13px;color:var(--cinza);text-align:center;margin:22px 0 0}
+
+  /* rodapé */
+  .rodape{margin-top:30px;background:var(--cafe);color:#d8c9bb;text-align:center;padding:26px 16px 34px;font-size:14px}
+  .rodape strong{font-family:"Dancing Script",cursive;font-size:28px;color:#ff8a8f;display:block}
+  .rodape a{color:#ffb3b6;font-weight:700}
+  .rodape p{margin-top:6px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="whats" viewBox="0 0 32 32">
+      <path fill="currentColor" d="M16.04 3C9 3 3.3 8.7 3.3 15.73c0 2.25.59 4.44 1.7 6.37L3.2 28.8l6.88-1.8a12.7 12.7 0 0 0 5.96 1.5h.01c7.03 0 12.75-5.7 12.75-12.74 0-3.4-1.33-6.6-3.74-9A12.66 12.66 0 0 0 16.040 3zm0 23.35h-.01c-1.9 0-3.770-.51-5.4-1.48l-.39-.23-4.08 1.07 1.09-3.98-.25-.41a10.56 10.56 0 0 1-1.62-5.6c0-5.85 4.76-10.6 10.62-10.6 2.84 0 5.5 1.1 7.5 3.11a10.530 10.530 0 0 1 3.1 7.5c0 5.85-4.76 10.62-10.56 10.62zm5.82-7.94c-.32-.16-1.89-.93-2.18-1.04-.29-.1-.5-.16-.72.16-.21.32-.82 1.04-1.01 1.25-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.89-1.78-2.21-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66 0 1.57 1.14 3.08 1.3 3.3.16.21 2.25 3.43 5.44 4.81.76.33 1.350.52 1.81.67.76.24 1.46.21 2.01.13.61-.09 1.89-.77 2.15-1.52.27-.75.27-1.39.19-1.52-.08-.13-.29-.21-.61-.37z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="topo">
+  <svg viewBox="0 0 120 100" aria-hidden="true">
+    <path d="M14 40h84v14c0 20-18 34-42 34S14 74 14 54z" fill="#fbf7f1"/>
+    <ellipse cx="56" cy="40" rx="42" ry="8" fill="#9a6a43"/>
+    <path d="M98 50c14 0 16 20 0 22" fill="none" stroke="#fbf7f1" stroke-width="5" stroke-linecap="round"/>
+    <path d="M42 26c-6-7 6-10 0-18M58 26c-6-7 6-10 0-18M74 26c-6-7 6-10 0-18" fill="none" stroke="#c89a6b" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M40 62c4 5 10 7 16 7" fill="none" stroke="#c8202f" stroke-width="4" stroke-linecap="round"/>
+  </svg>
+  <h1>Café com Bolo</h1>
+  <div class="sub">Cardápio</div>
+  <p>Escolha com calma e faça seu pedido no balcão.</p>
+</header>
+
+<nav class="abas" aria-label="Categorias do cardápio">
+  <ul>
+    <li><a href="#cafes">☕ Cafés</a></li>
+    <li><a href="#cafe-da-manha">🥐 Café da manhã</a></li>
+    <li><a href="#fatias">🍰 Fatias</a></li>
+    <li><a href="#tortas">🍓 Tortas</a></li>
+    <li><a href="#doces">🍫 Doces</a></li>
+    <li><a href="#salgados">🥟 Salgados</a></li>
+    <li><a href="#paes">🍞 Pães</a></li>
+    <li><a href="#bebidas">🧃 Bebidas</a></li>
+    <li><a href="#encomendas">🎂 Encomendas</a></li>
+  </ul>
+</nav>
+
+<main class="wrap">
+
+  <section class="categoria" id="cafes">
+    <div class="cat-titulo"><span class="icone">☕</span><h2>Cafés<small>Quentes e passados na hora</small></h2></div>
+    <div class="lista">
+      <div class="item"><div><h3>Expresso</h3><p>Curto e encorpado</p></div><div class="tamanhos"><span>R$ 00,00<small>simples</small></span><span>R$ 00,00<small>duplo</small></span></div></div>
+      <div class="item"><div><h3>Café coado</h3><p>Na xícara, do jeito de casa</p></div><div class="preco">R$ 00,00</div></div>
+      <div class="item"><div><h3>Café com leite</h3><p>Leite vaporizado e café</p></div><div class="tamanhos"><span>R$ 00,00<small>P</small></span><span>R$ 00,00<small>G</small></span></div></div>
+      <div class="item"><div><h3>Cappuccino <span class="tag fav">Favorito</span></h3><p>Café, leite cremoso, chocolate e canela</p></div><div class="tamanhos"><span>R$ 00,00<small>P</small></span><span>R$ 00,00<small>G</small></span></div></div>
+      <div class="item"><div><h3>Mocha</h3><p>Café, chocolate e leite vaporizado</p></div><div class="preco">R$ 00,00</div></div>
+      <div class="item"><div><h3>Chocolate quente</h3><p>Cremoso, com chantilly</p></div><div class="preco">R$ 00,00</div></div>
+      <div class="item"><div><h3>Chá</h3><p>Pergunte os sabores do dia</p></div><div class="preco">R$ 00,00</div></div>
+    </div>
+  </section>
+
+  <section class="categoria" id="cafe-da-manha">
+    <div class="cat-titulo"><span class="icone">🥐</span><h2>Café da manhã<small>Para começar bem o dia</small></h2></div>
+    <div class="lista">
+      <div class="item"><div><h3>Café da manhã simples</h3><p>Café com leite, pão na chapa e fatia de bolo caseiro</p></div><div class="preco">R$ 00,00<small>por pessoa</small></div></div>
+      <div class="item"><div><h3>Café da manhã completo <span class="tag fav">Favorito</span></h3><p>Bebida quente, suco, pão de queijo, misto quente, fatia de bolo e frutas</p></div><div class="preco">R$ 00,00<small>por pessoa</small></div></div>
+      <div class="item"><div><h3>Pão na chapa</h3><p>Com manteiga</p></div><div class="preco">R$ 00,00</div></div>
+      <div class="item"><div><h3>Misto quente</h3><p>Presunto e queijo no pão de forma</p></div><div class="preco">R$ 00,00</div></div>
+      <div class="item"><div><h3>Tapioca</h3><p>Queijo, presunto e queijo ou coco com leite condensado</p></div><div class="preco">R$ 00,00</div></div>
+    </div>
+  </section>
+
+  <section class="categoria" id="fatias">
+    <div class="cat-titulo"><span class="icone">🍰</span><h2>Bolos em fatia<small>Os sabores mudam conforme o dia</small></h2></div>
+    <div class="lista">
+      <div class="item"><div><h3>Cenoura com chocolate</h3><p>Caseiro, com cobertura de brigadeiro</p></div><div class="preco">R$ 00,00</div></div>
+      <div class="item"><div><h3>Fubá cremoso</h3><p>Com goiabada ou simples</p></div><div class="preco">R$ 00,00</div></div>
+      <div class="item"><div><h3>Morango com Ninho <span class="tag fav">Favorito</span></h3><p>Massa branca, creme de Ninho e morangos</p></div><div class="preco">R$ 00,00</div></div>
+      <div class="item"><div><h3>Red velvet</h3><p>Massa vermelha com creme de cream cheese</p></div><div class="preco">R$ 00,00</div></div>
+      <div class="item"><div><h3>Prestígio</h3><p>Chocolate com recheio de coco</p></div><div class="preco">R$ 00,00</div></div>
+      <div class="item"><div><h3>Dois amores</h3><p>Brigadeiro branco e preto</p></div><div class="preco">R$ 00,00</div></div>
+      <div class="item"><div><h3>Frozen <span class="tag novo">Novo</span></h3><p>Bolo gelado com creme e calda</p></div><div class="preco">R$ 00,00</div></div>
+    </div>
+  </section>
+
+  <section class="categoria" id="tortas">
+    <div class="cat-titulo"><span class="icone">🍓</span><h2>Tortas<small>Doces e geladas, por fatia</small></h2></div>
+    <div class="lista">
+      <div class="item"><div><h3>Torta americana de morango <span class="tag fav">Favorito</span></h3><p>Creme, morangos frescos e massa amanteigada</p></div><div class="preco">R$ 00,00</div></div>
+      <div class="item"><div><h3>Cheesecake</h3><p>Com calda de frutas vermelhas</p></div><div class="preco">R$ 00,00</div></div>
+      <div class="item"><div><h3>Torta de limão</h3><p>Creme de limão e merengue maçaricado</p></div><div class="preco">R$ 00,00</div></div>
+      <div class="item"><div><h3>Holandesa</h3><p>Creme, biscoito e ganache de chocolate</p></div><div class="preco">R$ 00,00</div></div>
+      <div class="item"><div><h3>Banoffee</h3><p>Doce de leite, banana e chantilly</p></div><div class="preco">R$ 00,00</div></div>
+    </div>
+  </section>
+
+  <section class="categoria" id="doces">
+    <div class="cat-titulo"><span class="icone">🍫</span><h2>Doces<small>Para adoçar o café</small></h2></div>
+    <div class="lista">
+      <div class="item"><div><h3>Brigadeiro</h3><p>Tradicional ou gourmet</p></div><div class="preco">R$ 00,00<small>unidade</small></div></div>
+      <div class="item"><div><h3>Bombom de morango</h3><p>Morango, brigadeiro branco e chocolate</p></div><div class="preco">R$ 00,00<small>unidade</small></div></div>
+      <div class="item"><div><h3>Brownie</h3><p>Com ou sem nozes</p></div><div class="preco">R$ 00,00</div></div>
+      <div class="item"><div><h3>Cookie</h3><p>Gotas de chocolate</p></div><div class="preco">R$ 00,00</div></div>
+      <div class="item"><div><h3>Sonho</h3><p>Creme ou doce de leite</p></div><div class="preco">R$ 00,00</div></div>
+      <div class="item"><div><h3>Pudim</h3><p>Fatia de pudim de leite</p></div><div class="preco">R$ 00,00</div></div>
+    </div>
+  </section>
+
+  <section class="categoria" id="salgados">
+    <div class="cat-titulo"><span class="icone">🥟</span><h2>Salgados<small>Assados e fritos</small></h2></div>
+    <div class="lista">
+      <div class="item"><div><h3>Pão de queijo</h3><p>Quentinho, saído do forno</p></div><div class="tamanhos"><span>R$ 00,00<small>un.</small></span><span>R$ 00,00<small>porção</small></span></div></div>
+      <div class="item"><div><h3>Coxinha</h3><p>Frango com catupiry</p></div><div class="preco">R$ 00,00</div></div>
+      <div class="item"><div><h3>Empada</h3><p>Frango ou palmito</p></div><div class="preco">R$ 00,00</div></div>
+      <div class="item"><div><h3>Esfiha</h3><p>Carne ou queijo</p></div><div class="preco">R$ 00,00</div></div>
+      <div class="item"><div><h3>Quiche</h3><p>Alho-poró ou queijo com presunto</p></div><div class="preco">R$ 00,00</div></div>
+      <div class="item"><div><h3>Croissant</h3><p>Presunto e queijo</p></div><div class="preco">R$ 00,00</div></div>
+    </div>
+  </section>
+
+  <section class="categoria" id="paes">
+    <div class="cat-titulo"><span class="icone">🍞</span><h2>Pães<small>Produção artesanal</small></h2></div>
+    <div class="lista">
+      <div class="item"><div><h3>Pão caseiro</h3><p>Unidade</p></div><div class="preco">R$ 00,00</div></div>
+      <div class="item"><div><h3>Pão de fermentação natural</h3><p>Unidade</p></div><div class="preco">R$ 00,00</div></div>
+      <div class="item"><div><h3>Rosca doce</h3><p>Com coco ou creme</p></div><div class="preco">R$ 00,00</div></div>
+      <div class="item"><div><h3>Cuca</h3><p>Banana, uva ou farofa</p></div><div class="preco">R$ 00,00</div></div>
+    </div>
+  </section>
+
+  <section class="categoria" id="bebidas">
+    <div class="cat-titulo"><span class="icone">🧃</span><h2>Bebidas<small>Geladas</small></h2></div>
+    <div class="lista">
+      <div class="item"><div><h3>Suco natural</h3><p>Laranja, abacaxi com hortelã ou morango</p></div><div class="tamanhos"><span>R$ 00,00<small>300 ml</small></span><span>R$ 00,00<small>500 ml</small></span></div></div>
+      <div class="item"><div><h3>Café gelado</h3><p>Café, leite e gelo</p></div><div class="preco">R$ 00,00</div></div>
+      <div class="item"><div><h3>Milk shake</h3><p>Morango, chocolate ou Ninho</p></div><div class="preco">R$ 00,00</div></div>
+      <div class="item"><div><h3>Refrigerante</h3><p>Lata</p></div><div class="preco">R$ 00,00</div></div>
+      <div class="item"><div><h3>Água</h3><p>Com ou sem gás</p></div><div class="preco">R$ 00,00</div></div>
+    </div>
+  </section>
+
+  <section class="categoria" id="encomendas">
+    <div class="encomenda">
+      <h2>🎂 Bolos inteiros e encomendas</h2>
+      <p>Aniversários, chás, casamentos e festas. Bolos decorados, tortas inteiras e docinhos para a sua mesa.</p>
+      <div class="lista" style="margin-bottom:16px">
+        <div class="item"><div><h3>Bolo inteiro</h3><p>Valor por quilo</p></div><div class="preco">R$ 00,00<small>o kg</small></div></div>
+        <div class="item"><div><h3>Torta inteira</h3><p>Sob encomenda</p></div><div class="preco">R$ 00,00</div></div>
+        <div class="item"><div><h3>Docinhos para festa</h3><p>Cento</p></div><div class="preco">R$ 00,00<small>o cento</small></div></div>
+      </div>
+      <a class="btn" href="https://wa.me/554732244474?text=Ol%C3%A1!%20Quero%20fazer%20uma%20encomenda." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#whats"/></svg>Encomendar pelo WhatsApp</a>
+    </div>
+  </section>
+
+  <p class="aviso">Preços e sabores podem mudar. Pergunte no balcão o que saiu do forno hoje.</p>
+</main>
+
+<footer class="rodape">
+  <strong>Café com Bolo</strong>
+  <p>Av. Nereu Ramos, 1913 - Centro, Balneário Piçarras - SC</p>
+  <p><a href="https://wa.me/554732244474" target="_blank" rel="noopener">WhatsApp (47) 3224-4474</a> · <a href="https://www.instagram.com/cafecombolopicarras/" target="_blank" rel="noopener">@cafecombolopicarras</a></p>
+  <p><a href="../">Conheça o nosso site</a></p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR Code do Cardápio · Café com Bolo</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Nunito",sans-serif;background:#eeebe7;color:#3a3836;padding:24px 16px}
+  .instrucao{max-width:520px;margin:0 auto 20px;text-align:center;font-size:14px}
+  .instrucao button{margin-top:10px;background:#3b2418;color:#fbf7f1;border:0;border-radius:999px;padding:10px 20px;font:800 15px "Nunito",sans-serif;cursor:pointer}
+  .folha{display:flex;flex-wrap:wrap;gap:20px;justify-content:center}
+  .placa{width:9cm;min-height:13cm;background:#fbf7f1;border:10px solid #9a6a43;border-radius:14px;padding:22px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+  .placa .marca{font-family:"Dancing Script",cursive;font-size:38px;color:#c8202f;line-height:1}
+  .placa .sub{font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-weight:800;color:#6d6a68;margin-top:4px}
+  .placa .chamada{font-weight:800;font-size:19px;color:#3b2418;margin:14px 0 10px}
+  .qr{background:#fff;padding:10px;border-radius:10px;border:1px solid #e7ded3}
+  .qr img,.qr svg{display:block;width:5.4cm;height:5.4cm}
+  .placa .passo{font-size:13px;color:#6d6a68;margin-top:10px}
+  .placa .link{font-size:11px;color:#9a6a43;font-weight:800;margin-top:8px;word-break:break-all}
+  @media print{
+    body{background:#fff;padding:0}
+    .instrucao{display:none}
+    .placa{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+  <div class="instrucao">
+    <p>Plaquinhas com o QR Code do cardápio. Imprima, recorte e coloque nas mesas e no balcão.</p>
+    <button type="button" onclick="window.print()">Imprimir</button>
+  </div>
+
+  <div class="folha" id="folha"></div>
+
+  <template id="modelo">
+    <div class="placa">
+      <div>
+        <div class="marca">Café com Bolo</div>
+        <div class="sub">Confeitaria</div>
+      </div>
+      <div class="chamada">Veja o nosso cardápio</div>
+      <div class="qr"></div>
+      <div class="passo">Aponte a câmera do celular para o código</div>
+      <div class="link">atosmilla.github.io/cafecombolo/cardapio</div>
+    </div>
+  </template>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+  var URL_CARDAPIO = 'https://atosmilla.github.io/cafecombolo/cardapio/';
+  var folha = document.getElementById('folha');
+  var modelo = document.getElementById('modelo');
+  var svg = '';
+  try {
+    var qr = qrcode(0, 'M');
+    qr.addData(URL_CARDAPIO);
+    qr.make();
+    svg = qr.createSvgTag({ cellSize: 6, margin: 0, scalable: true });
+  } catch (e) {
+    svg = '<p style="width:5.4cm;padding:20px 0">Não foi possível gerar o QR Code. Endereço: ' + URL_CARDAPIO + '</p>';
+  }
+  for (var i = 0; i < 4; i++) {
+    var placa = modelo.content.cloneNode(true);
+    placa.querySelector('.qr').innerHTML = svg;
+    folha.appendChild(placa);
+  }
+</script>
+</body>
+</html>
