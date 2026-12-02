@@ -111,17 +111,17 @@
   .aviso-cardapio{text-align:center;margin-top:34px;color:var(--cinza);font-size:15px}
 
   /* encomendas */
-  .encomendas{background:var(--cinza-escuro);color:#eceae7}
-  .encomendas .titulo h2{color:var(--branco)}
-  .encomendas .titulo p{color:#c9c5c1}
-  .encomendas .titulo .script{color:#ff8a8f}
+  .encomendas{background:#fbeeee;border-bottom:1px solid #f1d6d8}
+  .encomendas .titulo h2{color:var(--cafe)}
+  .encomendas .titulo p{color:var(--cinza-escuro)}
+  .encomendas .titulo .script{color:var(--morango)}
   .passos{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:passo}
-  .passo{background:#454240;border-radius:14px;padding:30px 26px;border-top:5px solid var(--morango)}
-  .passo::before{counter-increment:passo;content:counter(passo);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--creme);color:var(--morango);font-family:"Lora",serif;font-weight:700;font-size:20px;margin-bottom:16px}
-  .passo h3{color:var(--branco);font-size:21px;margin-bottom:8px}
-  .passo p{color:#cfcbc7;font-size:16px}
+  .passo{background:var(--branco);border-radius:14px;padding:30px 26px;border:1px solid #f1d6d8;border-top:5px solid var(--morango);box-shadow:0 14px 30px -22px rgba(158,22,34,.45)}
+  .passo::before{counter-increment:passo;content:counter(passo);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--morango);color:var(--branco);font-family:"Lora",serif;font-weight:700;font-size:20px;margin-bottom:16px}
+  .passo h3{color:var(--cafe);font-size:21px;margin-bottom:8px}
+  .passo p{color:var(--cinza);font-size:16px}
   .ocasioes{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:40px}
-  .ocasioes span{border:1px solid #6b6764;border-radius:999px;padding:8px 18px;font-size:15px;color:#eceae7}
+  .ocasioes span{background:var(--branco);border:1px solid #e9b9bd;border-radius:999px;padding:8px 18px;font-size:15px;color:var(--morango-escuro);font-weight:700}
 
   /* frase */
   .frase{padding:64px 0;text-align:center;color:var(--branco)}
@@ -222,9 +222,9 @@
       <div><span>Café com Bolo</span><small>Confeitaria</small></div>
     </a>
     <ul class="menu">
+      <li><a href="#encomendas">Encomendas</a></li>
       <li><a href="#sobre">Sobre</a></li>
       <li><a href="cardapio/">Cardápio</a></li>
-      <li><a href="#encomendas">Encomendas</a></li>
       <li><a href="#onde">Onde estamos</a></li>
       <li><a class="menu-whats" href="https://wa.me/554732244474" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#whats"/></svg>WhatsApp</a></li>
     </ul>
@@ -285,6 +285,28 @@
       </ul>
     </div>
   </div>
+
+  <!-- ENCOMENDAS -->
+  <section class="encomendas" id="encomendas">
+    <div class="wrap">
+      <div class="titulo">
+        <div class="script">Para o seu dia especial</div>
+        <h2>Encomende o seu bolo</h2>
+        <p>Aniversário, chá de bebê, casamento ou só vontade de comemorar. A gente faz o bolo e os docinhos da sua festa.</p>
+      </div>
+      <div class="passos">
+        <div class="passo"><h3>Conte a ocasião</h3><p>Passe na loja ou chame no WhatsApp. Diga a data, quantas pessoas e o que você imagina.</p></div>
+        <div class="passo"><h3>Escolha o sabor</h3><p>Massa, recheio e cobertura do seu jeito. Ajudamos a montar a combinação certa.</p></div>
+        <div class="passo"><h3>Retire fresquinho</h3><p>O bolo fica pronto no dia combinado, feito para chegar perfeito à sua mesa.</p></div>
+      </div>
+      <div class="ocasioes">
+        <span>Aniversários</span><span>Chá de bebê</span><span>Casamentos</span><span>Batizados</span><span>Festas na empresa</span><span>Mesa de doces</span>
+      </div>
+      <div style="text-align:center">
+        <a class="btn btn-vermelho" href="https://wa.me/554732244474?text=Ol%C3%A1!%20Quero%20encomendar%20um%20bolo." target="_blank" rel="noopener">Encomendar pelo WhatsApp</a>
+      </div>
+    </div>
+  </section>
 
   <!-- SOBRE -->
   <section class="sobre" id="sobre">
@@ -429,28 +451,6 @@
       <small>E todo bolo pede companhia</small>
     </div>
   </div>
-
-  <!-- ENCOMENDAS -->
-  <section class="encomendas" id="encomendas">
-    <div class="wrap">
-      <div class="titulo">
-        <div class="script">Para o seu dia especial</div>
-        <h2>Encomende o seu bolo</h2>
-        <p>Aniversário, chá de bebê, casamento ou só vontade de comemorar. A gente faz o bolo e os docinhos da sua festa.</p>
-      </div>
-      <div class="passos">
-        <div class="passo"><h3>Conte a ocasião</h3><p>Passe na loja ou chame no WhatsApp. Diga a data, quantas pessoas e o que você imagina.</p></div>
-        <div class="passo"><h3>Escolha o sabor</h3><p>Massa, recheio e cobertura do seu jeito. Ajudamos a montar a combinação certa.</p></div>
-        <div class="passo"><h3>Retire fresquinho</h3><p>O bolo fica pronto no dia combinado, feito para chegar perfeito à sua mesa.</p></div>
-      </div>
-      <div class="ocasioes">
-        <span>Aniversários</span><span>Chá de bebê</span><span>Casamentos</span><span>Batizados</span><span>Festas na empresa</span><span>Mesa de doces</span>
-      </div>
-      <div style="text-align:center">
-        <a class="btn btn-vermelho" href="https://wa.me/554732244474?text=Ol%C3%A1!%20Quero%20encomendar%20um%20bolo." target="_blank" rel="noopener">Encomendar pelo WhatsApp</a>
-      </div>
-    </div>
-  </section>
 
   <!-- ONDE ESTAMOS -->
   <section class="onde" id="onde">
